@@ -2,16 +2,27 @@ import * as UserModel from "../models/UserModel.js";
 
 export const register = async (req, res) =>{
     const {
-        name,
-        birthdate,
-        address,
-        program,
-        studentStatus,
+        firstName, 
+        lastName, 
+        dob, 
+        course, 
+        major, 
+        address, 
+        status,
         email,
         password} = req.body;
 
     try{
-        const userProfile = {name, birthdate, address, program, studentStatus};
+        const userProfile = {
+            firstName, 
+            lastName, 
+            dob, 
+            course, 
+            major, 
+            address, 
+            status
+        };
+
         const user = await UserModel.createUser(userProfile, email, password);
         res.status(201).json({success: true, message: user});
     }catch(err){
