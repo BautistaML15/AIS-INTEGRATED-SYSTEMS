@@ -5,4 +5,6 @@ const authRoutes = express.Router();
 
 authRoutes.post('/register', AuthController.registerStudent);
 
+authRoutes.get("/profile/:id", AuthController.getStudentProfile);
+
 export default authRoutes;
